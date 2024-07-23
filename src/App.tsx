@@ -1,13 +1,25 @@
-import { useEffect, useState } from "react";
-import { socket } from "./socket";
+import {Navigate, useLocation} from 'react-router-dom'
+import {RouteLinks} from './constants'
+import {AppRouter} from './router'
 
 const App = () => {
-  const [isConnected, setIsConnected] = useState(socket.connected);
-  const [events, setEvents] = useState<string[]>([]);
+  const isLogged = true
+  const location = useLocation()
+  const routeLinks = Object.values(RouteLinks)
 
-  useEffect(() => {}, []);
+  if (!routeLinks.includes(location.pathname as RouteLinks)) {
+    return <Navigate to={RouteLinks.HOME} />
+  }
 
-  return <div>hello world</div>;
-};
+  if (!isLogged && location.pathname === RouteLinks.HOME) {
+    return <Navigate to={RouteLinks.LOGIN} />
+  }
 
-export default App;
+  if (isLogged && (location.pathname === RouteLinks.LOGIN || location.pathname === RouteLinks.SIGN_UP)) {
+    return <Navigate to={RouteLinks.HOME} />
+  }
+
+  return <AppRouter />
+}
+
+export default App
