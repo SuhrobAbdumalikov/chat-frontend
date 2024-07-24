@@ -1,3 +1,14 @@
-.hello {
-  color: red;
+.new-scrollbar::-webkit-scrollbar {
+  width: 2px;
+}
+
+.new-scrollbar::-webkit-scrollbar-track {
+  border-radius: 100px;
+  background-color: transparent;
+}
+
+.new-scrollbar::-webkit-scrollbar-thumb {
+  background-color: #d1d5db;
+  outline: 1px solid #d1d5db;
+  border-radius: 100px;
 }

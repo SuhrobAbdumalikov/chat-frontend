@@ -1,4 +1,4 @@
 export interface ILayoutPops {
   children: React.ReactNode
-  className?: string
+  contentClassName?: string
 }

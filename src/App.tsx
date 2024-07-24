@@ -1,6 +1,7 @@
 import {Navigate, useLocation} from 'react-router-dom'
 import {RouteLinks} from './constants'
 import {AppRouter} from './router'
+import {Layout} from './components/layouts'
 
 const App = () => {
   const isLogged = true
@@ -19,7 +20,13 @@ const App = () => {
     return <Navigate to={RouteLinks.HOME} />
   }
 
-  return <AppRouter />
+  return isLogged ? (
+    <Layout>
+      <AppRouter />
+    </Layout>
+  ) : (
+    <AppRouter />
+  )
 }
 
 export default App
