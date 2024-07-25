@@ -1,3 +1,7 @@
+body {
+  font-family: 'Roboto', sans-serif;
+}
+
 .new-scrollbar::-webkit-scrollbar {
   width: 2px;
 }
@@ -11,4 +15,20 @@
   background-color: #d1d5db;
   outline: 1px solid #d1d5db;
   border-radius: 100px;
+}
+
+.top-and-bottom-animation {
+  animation: topAndBottom 4s ease-in-out infinite;
+}
+
+@keyframes topAndBottom {
+  0% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+  100% {
+    transform: translateY(0);
+  }
 }

@@ -11,6 +11,7 @@ export const Input = ({
   inputClassName,
   onlyLeftAccessories = false,
   onlyRightAccessories = false,
+  value,
 }: Partial<IInputPops>) => {
   return (
     <div className={cn('flex items-center w-full relative', contentClassName)}>
@@ -19,8 +20,9 @@ export const Input = ({
         type="text"
         onChange={onChange}
         placeholder={placeholder}
+        value={value}
         className={cn(
-          'border border-gray-300 dark:border-slate-900 transition-colors duration-300 ease-in-out group-hover:dark:border-gray-600 w-full py-2 pl-4 rounded-[20px] placeholder:font-medium placeholder:text-gray-400 font-medium',
+          'border border-gray-300 dark:border-slate-900 transition-colors duration-300 ease-in-out w-full py-2 pl-4 rounded-[20px] placeholder:font-medium placeholder:text-gray-400 font-medium',
           {'pl-10': onlyLeftAccessories},
           {'pr-10': onlyRightAccessories},
           inputClassName,

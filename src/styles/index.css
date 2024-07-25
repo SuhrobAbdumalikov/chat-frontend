@@ -1,5 +1,6 @@
-@import url("./styles.css");
-@import url("./shadcn.css");
+@import url('./styles.css');
+@import url('./shadcn.css');
+@import url('./fonts.css');
 
 @tailwind base;
 @tailwind components;

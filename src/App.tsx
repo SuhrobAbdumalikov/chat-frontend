@@ -4,7 +4,7 @@ import {AppRouter} from './router'
 import {Layout} from './components/layouts'
 
 const App = () => {
-  const isLogged = true
+  const isLogged = false
   const location = useLocation()
   const routeLinks = Object.values(RouteLinks)
 

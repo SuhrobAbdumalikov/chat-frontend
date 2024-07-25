@@ -9,14 +9,39 @@ import {Menu} from './components'
 import {IoSend} from 'react-icons/io5'
 import {BsEmojiSmile} from 'react-icons/bs'
 import {CiChat1} from 'react-icons/ci'
+import EmojiPicker, {EmojiStyle, SuggestionMode, Theme} from 'emoji-picker-react'
+import {useEffect, useState} from 'react'
 
 export const Layout = ({children, contentClassName}: ILayoutPops) => {
   const isChatSelected = true
-  const haveThisChatMessages = false
+  const haveThisChatMessages = true
   const active = true
+  const theme = localStorage.getItem('dark')
+
+  const [openEmojiPicker, setOpenEmojiPicker] = useState(false)
+  const [inputValue, setInputValue] = useState('')
+  const [activeTheme, setActiveTheme] = useState(Theme.LIGHT)
+
+  const openEmojiPickerHandler: React.MouseEventHandler<SVGElement> = e => {
+    e.stopPropagation()
+    e.preventDefault()
+    setOpenEmojiPicker(!openEmojiPicker)
+  }
+
+  const handleEmojiClick = (emoji: any) => {
+    setInputValue(prev => prev + emoji.emoji)
+  }
+
+  useEffect(() => {
+    if (theme === 'true') {
+      setActiveTheme(Theme.DARK)
+    } else {
+      setActiveTheme(Theme.LIGHT)
+    }
+  }, [theme])
 
   return (
-    <div className={cn('flex items-start', contentClassName)}>
+    <div className={cn('flex items-start w-full relative', contentClassName)}>
       <div className="flex flex-col items-start relative w-[450px] border-r-2 border-gray-300 dark:border-gray-700 h-screen">
         <div className="flex items-center gap-4 py-2 px-4 absolute top-0 w-full">
           <Menu
@@ -29,10 +54,8 @@ export const Layout = ({children, contentClassName}: ILayoutPops) => {
           <Input
             placeholder="Search..."
             onlyLeftAccessories
-            contentClassName="group"
-            leftAccessories={
-              <CiSearch size={24} className="text-gray-400 dark:text-gray-500 group-focus:text-red-500" />
-            }
+            inputClassName="dark:bg-gray-800 focus:border-gray-600"
+            leftAccessories={<CiSearch size={24} className="text-gray-400 dark:text-gray-500" />}
           />
         </div>
         <div className="mt-[58px] h-full w-full overflow-y-auto new-scrollbar overflow-x-hidden mr-[1px]">
@@ -43,7 +66,7 @@ export const Layout = ({children, contentClassName}: ILayoutPops) => {
       </div>
       <div className="w-full h-screen relative">
         {isChatSelected && (
-          <div className="w-full flex fixed items-center gap-3 px-3 py-2 border-b-2">
+          <div className="w-full flex fixed bg-white dark:bg-black z-30 items-center gap-3 px-3 py-2 border-b-2">
             <div className="relative">
               <Avatar src="https://randomuser.me/api/portraits/men/14.jpg" alt="avatar image" fallback="SA" />
               <div
@@ -68,7 +91,7 @@ export const Layout = ({children, contentClassName}: ILayoutPops) => {
           </div>
         )}
         {isChatSelected ? (
-          <div className="p-3 mt-[67px]">
+          <div className="p-3 overflow-y-auto h-full pt-[70px] pb-[70px] new-scrollbar">
             {haveThisChatMessages ? (
               children
             ) : (
@@ -85,19 +108,41 @@ export const Layout = ({children, contentClassName}: ILayoutPops) => {
           </div>
         )}
         {isChatSelected && (
-          <div className="flex items-center absolute bottom-0 w-full gap-5 px-32 pt-2 pb-4">
+          <div className="flex items-center absolute bg-white dark:bg-black bottom-0 w-full gap-5 px-32 pt-2 pb-4">
             <Input
               inputClassName="dark:bg-gray-800 focus:border-gray-600"
               placeholder="Type your message"
               onlyRightAccessories
-              rightAccessories={<BsEmojiSmile size={24} color="gray" />}
+              value={inputValue}
+              onChange={e => setInputValue(e.target.value)}
+              rightAccessories={
+                <BsEmojiSmile
+                  size={24}
+                  className="text-gray-400 dark:text-gray-600 cursor-pointer"
+                  onClick={openEmojiPickerHandler}
+                />
+              }
             />
-            <button className="bg-gray-400 dark:bg-gray-700 w-10 h-10 flex items-center justify-center rounded-full">
+            <button className="bg-gray-400 dark:bg-gray-700 w-10 h-10 z-50 flex items-center justify-center rounded-full">
               <IoSend size={25} color="white" />
             </button>
           </div>
         )}
       </div>
+      <div
+        className={cn('absolute w-full h-full -z-50', {'z-0': openEmojiPicker})}
+        onClick={() => setOpenEmojiPicker(false)}
+      />
+      {openEmojiPicker && (
+        <EmojiPicker
+          onEmojiClick={handleEmojiClick}
+          style={{position: 'absolute', bottom: '70px', right: '20px', zIndex: 100}}
+          theme={activeTheme}
+          skinTonesDisabled
+          emojiStyle={EmojiStyle.APPLE}
+          suggestedEmojisMode={SuggestionMode.RECENT}
+        />
+      )}
     </div>
   )
 }

@@ -35,12 +35,12 @@ export const ChatItem = ({
       <div className="flex flex-col items-start">
         <h3 className="font-bold">{name}</h3>
         <div className="flex items-center">
-          <p className=" truncate w-[200px] text-start text-[14px] font-medium text-gray-600 dark:text-gray-300">
+          <p className=" truncate w-[200px] text-start text-[14px] font-medium text-gray-600 dark:text-gray-500">
             {latestMessage}
           </p>
           <div className="flex items-center justify-end gap-1 w-[80px]">
-            {isRead && <IoCheckmarkDoneOutline className="text-gray-400 dark:text-slate-300" />}
-            <p className="text-[13px] text-gray-400 dark:text-slate-300">{messageSendTime}</p>
+            {isRead && <IoCheckmarkDoneOutline className="text-gray-400 dark:text-slate-500" />}
+            <p className="text-[13px] text-gray-400 dark:text-slate-500">{messageSendTime}</p>
           </div>
         </div>
       </div>
