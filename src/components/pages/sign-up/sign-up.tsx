@@ -15,11 +15,11 @@ export const SignUpPage = () => {
   })
 
   return (
-    <div className="flex items-center justify-center gap-10 w-full">
+    <div className="flex items-center justify-center gap-5 w-full">
       <div className="w-[700px] bg-white shadow-auth-card py-10 px-7 rounded-lg mt-[40px]">
         <h3 className="font-bold text-3xl text-slate-800">Sign Up</h3>
         <div className="flex items-center gap-1">
-          <p>Already have my account ?</p>
+          <p>Already have account ?</p>
           <Link to="/login" className="text-[#005FFF] underline font-semibold">
             Login
           </Link>
@@ -77,8 +77,8 @@ export const SignUpPage = () => {
         </div>
         <Button onClick={() => console.log(signUpData, 'signUpData')}>sign up</Button>
       </div>
-      <div className="w-[700px] h-full top-and-bottom-animation mt-5">
-        <Image src="/public/images/sign-up-img.png" alt="login image" width={700} height={500} />
+      <div className="w-[720px] h-[700px] top-and-bottom-animation mt-5">
+        <Image src="/public/images/sign-up-img.png" alt="login image" className="h-full" width={700} height={500} />
       </div>
     </div>
   )

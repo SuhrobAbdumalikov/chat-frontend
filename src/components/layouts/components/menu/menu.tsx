@@ -1,16 +1,22 @@
 import {AlertModal, Avatar, PopOver} from '@/components/common'
 import {IMenuProps} from './types'
 import {cn} from '@/lib/utils'
-import {MdOutlineDarkMode} from 'react-icons/md'
+import {MdModeEdit, MdOutlineDarkMode} from 'react-icons/md'
 import {LiaSignOutAltSolid} from 'react-icons/lia'
-import {IoSettingsOutline} from 'react-icons/io5'
 import {HiOutlineUserCircle} from 'react-icons/hi2'
 import {Switch} from '@/components/common/switch'
 import {useEffect, useState} from 'react'
+import {IoIosSunny} from 'react-icons/io'
+import {ProfileModal} from '../profile-modal'
 
 export const Menu = ({open, onOpenChange, trigger, contentClassName}: Partial<IMenuProps>) => {
   const [switchChecked, setSwitchChecked] = useState(localStorage.getItem('dark') === 'true')
   const [signOutOpen, setSignOutOpen] = useState(false)
+  const [profileModalOpen, setProfileModalOpen] = useState(false)
+
+  const handleOpenProfileModal = () => {
+    setProfileModalOpen(profileModalOpen => !profileModalOpen)
+  }
 
   useEffect(() => {
     if (switchChecked) {
@@ -41,17 +47,20 @@ export const Menu = ({open, onOpenChange, trigger, contentClassName}: Partial<IM
             <p className="font-[700] text-[17px] mt-2">Suxrob Abdumalikov</p>
           </div>
           <div className="flex flex-col items-start">
-            <button className="flex items-center gap-3 bg-white dark:bg-transparent hover:bg-gray-300 hover:dark:bg-gray-800 py-4 px-3 w-full">
+            <button
+              onClick={handleOpenProfileModal}
+              className="flex items-center gap-3 bg-white dark:bg-transparent hover:bg-gray-300 hover:dark:bg-gray-800 py-4 px-3 w-full"
+            >
               <HiOutlineUserCircle size={26} color="gray" />
               <p className="font-medium dark:text-gray-300">Profile</p>
             </button>
             <button className="flex items-center gap-3 bg-white dark:bg-transparent hover:bg-gray-300 hover:dark:bg-gray-800 py-4 px-3 w-full">
-              <IoSettingsOutline size={24} color="gray" />
-              <p className="font-medium dark:text-gray-300 ">Settings</p>
+              <MdModeEdit size={24} color="gray" />
+              <p className="font-medium dark:text-gray-300 ">Edit profile</p>
             </button>
             <div className="flex items-center justify-between bg-white dark:bg-transparent hover:bg-gray-300 hover:dark:bg-gray-800 py-4 px-3 w-full">
               <div className="flex items-center gap-3">
-                <MdOutlineDarkMode size={26} color="gray" />
+                {switchChecked ? <IoIosSunny size={26} color="gray" /> : <MdOutlineDarkMode size={26} color="gray" />}
                 <p className="font-medium dark:text-gray-300">Dark Mode</p>
               </div>
               <Switch checked={switchChecked} onCheckedChange={setSwitchChecked} />
@@ -74,6 +83,7 @@ export const Menu = ({open, onOpenChange, trigger, contentClassName}: Partial<IM
         cancelText="Cancel"
         actionText="Sign out"
       />
+      <ProfileModal open={profileModalOpen} onOpenChange={handleOpenProfileModal} />
     </div>
   )
 }

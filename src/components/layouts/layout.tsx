@@ -65,6 +65,7 @@ export const Layout = ({children, contentClassName}: ILayoutPops) => {
         </div>
       </div>
       <div className="w-full h-screen relative">
+        {/* Top Header */}
         {isChatSelected && (
           <div className="w-full flex fixed bg-white dark:bg-black z-30 items-center gap-3 px-3 py-2 border-b-2">
             <div className="relative">
@@ -107,6 +108,7 @@ export const Layout = ({children, contentClassName}: ILayoutPops) => {
             <h3 className="text-gray-300 dark:text-gray-600 font-medium text-lg">No chats here yet...</h3>
           </div>
         )}
+        {/* Bottom Input */}
         {isChatSelected && (
           <div className="flex items-center absolute bg-white dark:bg-black bottom-0 w-full gap-5 px-32 pt-2 pb-4">
             <Input

@@ -13,6 +13,7 @@ export const Image = ({...image}: ImageProps) => {
       effect={image.effect ? 'blur' : undefined}
       placeholder={<CustomLoader src={image.src} />}
       crossOrigin="anonymous"
+      className={image.className}
     />
   )
 }
