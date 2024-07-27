@@ -8,14 +8,20 @@ import {Switch} from '@/components/common/switch'
 import {useEffect, useState} from 'react'
 import {IoIosSunny} from 'react-icons/io'
 import {ProfileModal} from '../profile-modal'
+import {EditProfileModal} from '../edit-modal'
 
 export const Menu = ({open, onOpenChange, trigger, contentClassName}: Partial<IMenuProps>) => {
   const [switchChecked, setSwitchChecked] = useState(localStorage.getItem('dark') === 'true')
   const [signOutOpen, setSignOutOpen] = useState(false)
   const [profileModalOpen, setProfileModalOpen] = useState(false)
+  const [editProfileModalOpen, setEditProfileModalOpen] = useState(false)
 
   const handleOpenProfileModal = () => {
     setProfileModalOpen(profileModalOpen => !profileModalOpen)
+  }
+
+  const handleOpenEditProfileModal = () => {
+    setEditProfileModalOpen(editProfileModalOpen => !editProfileModalOpen)
   }
 
   useEffect(() => {
@@ -54,7 +60,10 @@ export const Menu = ({open, onOpenChange, trigger, contentClassName}: Partial<IM
               <HiOutlineUserCircle size={26} color="gray" />
               <p className="font-medium dark:text-gray-300">Profile</p>
             </button>
-            <button className="flex items-center gap-3 bg-white dark:bg-transparent hover:bg-gray-300 hover:dark:bg-gray-800 py-4 px-3 w-full">
+            <button
+              onClick={handleOpenEditProfileModal}
+              className="flex items-center gap-3 bg-white dark:bg-transparent hover:bg-gray-300 hover:dark:bg-gray-800 py-4 px-3 w-full"
+            >
               <MdModeEdit size={24} color="gray" />
               <p className="font-medium dark:text-gray-300 ">Edit profile</p>
             </button>
@@ -84,6 +93,7 @@ export const Menu = ({open, onOpenChange, trigger, contentClassName}: Partial<IM
         actionText="Sign out"
       />
       <ProfileModal open={profileModalOpen} onOpenChange={handleOpenProfileModal} />
+      <EditProfileModal open={editProfileModalOpen} onOpenChange={handleOpenEditProfileModal} />
     </div>
   )
 }
