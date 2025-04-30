@@ -1,10 +1,9 @@
 import {Navigate, useLocation} from 'react-router-dom'
 import {RouteLinks} from './constants'
-import {AppRouter} from './router'
 import {Layout} from './components/layouts'
+import {useEffect} from 'react'
 
 const App = () => {
-  const isLogged = true
   const location = useLocation()
   const routeLinks = Object.values(RouteLinks)
 
@@ -12,21 +11,18 @@ const App = () => {
     return <Navigate to={RouteLinks.HOME} />
   }
 
-  if (!isLogged && location.pathname === RouteLinks.HOME) {
-    return <Navigate to={RouteLinks.LOGIN} />
-  }
+  useEffect(() => {
+    const storedToken = localStorage.getItem('access')
 
-  if (isLogged && (location.pathname === RouteLinks.LOGIN || location.pathname === RouteLinks.SIGN_UP)) {
-    return <Navigate to={RouteLinks.HOME} />
-  }
+    if (!storedToken) {
+      const token = prompt('Please enter your token:')
+      if (token) {
+        localStorage.setItem('access', token)
+      }
+    }
+  }, [])
 
-  return isLogged ? (
-    <Layout>
-      <AppRouter />
-    </Layout>
-  ) : (
-    <AppRouter />
-  )
+  return <Layout />
 }
 
 export default App

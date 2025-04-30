@@ -7,4 +7,5 @@ export interface IChatItemProps {
   unread: number
   isRead: boolean
   active: boolean
+  onClick?: () => void
 }

@@ -1,5 +1,6 @@
 export interface IMessageProps {
   messageText: string
-  avatarSrc: string
   isMyMessage?: boolean
+  isRead?: boolean
+  time?: string
 }

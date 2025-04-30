@@ -8,4 +8,5 @@ export interface IInputPops {
   contentClassName: string
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void
   value: string
+  onEnterPress?: () => void
 }

@@ -1,5 +1,5 @@
 export enum RouteLinks {
-  HOME = "/",
-  SIGN_UP = "/sign-up",
-  LOGIN = "/login",
+  HOME = '/',
+  //   Login: '/login',
+  //   SignUp: '/sign-up',
 }

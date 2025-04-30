@@ -1,4 +1,4 @@
-import {Image, Input, Modal, Textarea, Uploader} from '@/components/common'
+import {Image, Input, Modal, Uploader} from '@/components/common'
 import {IEditProfileModalProps} from './types'
 import {useState} from 'react'
 

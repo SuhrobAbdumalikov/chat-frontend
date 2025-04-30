@@ -12,11 +12,18 @@ export const Input = ({
   onlyLeftAccessories = false,
   onlyRightAccessories = false,
   value,
+  onEnterPress,
 }: Partial<IInputPops>) => {
   return (
     <div className={cn('flex items-center w-full relative', contentClassName)}>
       {onlyLeftAccessories && <div className="absolute left-3">{leftAccessories}</div>}
       <UInput
+        onKeyDown={e => {
+          if (e.key === 'Enter') {
+            e.preventDefault()
+            onEnterPress?.()
+          }
+        }}
         type="text"
         onChange={onChange}
         placeholder={placeholder}
