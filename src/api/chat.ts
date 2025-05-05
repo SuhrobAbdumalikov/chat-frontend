@@ -15,7 +15,7 @@ export const chatApi = baseApi.injectEndpoints({
     // GET ME
     getMe: build.query<GetMeResponse, void>({
       query: () => ({
-        url: '/me',
+        url: '/auth/me',
         method: 'GET',
       }),
       providesTags: [TagTypes.user],
@@ -24,7 +24,7 @@ export const chatApi = baseApi.injectEndpoints({
     // GET CHATS
     getChats: build.query<GetChatsResponse[], GetChatsRequest>({
       query: params => ({
-        url: '/chats',
+        url: '/chat/chats-all',
         method: 'GET',
         params,
       }),
@@ -34,7 +34,7 @@ export const chatApi = baseApi.injectEndpoints({
     // GET CHAT MESSAGES
     getChatMessages: build.query<GetChatMessagesResponse[], GetChatMessagesRequest>({
       query: ({id}) => ({
-        url: `/chat/${id}`,
+        url: `/chat/get/${id}`,
         method: 'GET',
       }),
       providesTags: [TagTypes.messages],
@@ -43,7 +43,7 @@ export const chatApi = baseApi.injectEndpoints({
     // SEND MESSAGE
     sendMessage: build.mutation<SenMessageResponse, SenMessageRequest>({
       query: body => ({
-        url: '/message',
+        url: '/chat/message',
         method: 'POST',
         body,
       }),

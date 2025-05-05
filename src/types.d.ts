@@ -5,13 +5,13 @@ export type Message = {
   read: boolean
   image?: string
   text: string
-  createdAt: string
+  created_at: string
   updatedAt: string
 }
 
 export type User = {
   _id: string
-  fullName: string
+  name: string
   avatar?: string
   online: boolean
   lastMessage: Message

@@ -12,6 +12,7 @@ import {RiUserSearchLine} from 'react-icons/ri'
 import {User} from '@/types'
 import {useGetMeQuery, useLazyGetChatMessagesQuery, useLazyGetChatsQuery, useSendMessageMutation} from '@/api'
 import {Loader2} from 'lucide-react'
+import {SERVER_URL} from '@/constants'
 
 export const Layout = ({contentClassName}: ILayoutPops) => {
   const [searchChats, setSearchChats] = useState('')
@@ -26,7 +27,7 @@ export const Layout = ({contentClassName}: ILayoutPops) => {
   useEffect(() => {
     fetchChats({})
 
-    const socket = io('http://localhost:8080', {
+    const socket = io(SERVER_URL, {
       auth: {token: localStorage.getItem('access')},
     })
     const events = ['message', 'read', 'online', 'offline']
@@ -64,7 +65,7 @@ export const Layout = ({contentClassName}: ILayoutPops) => {
     if (!found) return
     const changed =
       found.online !== selectedChat.online ||
-      found.fullName !== selectedChat.fullName ||
+      found.name !== selectedChat.name ||
       found.avatar !== selectedChat.avatar ||
       found.unreadCount !== selectedChat.unreadCount ||
       found.lastMessage !== selectedChat.lastMessage
@@ -100,11 +101,11 @@ export const Layout = ({contentClassName}: ILayoutPops) => {
               <ChatItem
                 key={user._id}
                 avatar={user?.avatar}
-                name={user.fullName}
+                name={user.name}
                 active={user.online}
                 isRead={user?.lastMessage?.read}
                 latestMessage={user?.lastMessage?.text}
-                messageSendTime={user.lastMessage.createdAt}
+                messageSendTime={user.lastMessage.created_at}
                 unread={user?.unreadCount}
                 onClick={() => setSelectedChat(user)}
               />
@@ -123,7 +124,7 @@ export const Layout = ({contentClassName}: ILayoutPops) => {
         {selectedChat && (
           <div className="w-full flex fixed bg-white dark:bg-[#020817] z-30 items-center gap-3 px-3 py-2 border-b-2">
             <div className="relative">
-              <Avatar src={selectedChat.avatar} alt="avatar image" fallback={selectedChat.fullName.slice(0, 1)} />
+              <Avatar src={selectedChat?.avatar} alt="avatar image" fallback={selectedChat?.name?.slice(0, 1)} />
               <div
                 className={cn(
                   'bg-gray-200 w-3 h-3 absolute bottom-[2px] right-0 rounded-full border-2 border-white dark:border-[#020817]',
@@ -132,7 +133,7 @@ export const Layout = ({contentClassName}: ILayoutPops) => {
               />
             </div>
             <div className="flex flex-col items-start">
-              <h3 className="font-bold">{selectedChat.fullName}</h3>
+              <h3 className="font-bold">{selectedChat?.name}</h3>
               <p
                 className={cn('text-[14px] font-medium', {
                   'text-green-500': selectedChat.online,
@@ -271,7 +272,7 @@ export const Layout = ({contentClassName}: ILayoutPops) => {
 
 //     if (
 //       foundChat.online !== selectedChat.online ||
-//       foundChat.fullName !== selectedChat.fullName ||
+//       foundChat.name !== selectedChat.name ||
 //       foundChat.avatar !== selectedChat.avatar ||
 //       foundChat.unreadCount !== selectedChat.unreadCount ||
 //       foundChat.lastMessage !== selectedChat.lastMessage

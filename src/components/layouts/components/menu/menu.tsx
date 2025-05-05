@@ -44,8 +44,8 @@ export const Menu = ({open, onOpenChange, trigger, contentClassName, data}: Part
       >
         <div>
           <div className="flex items-center gap-3 mb-3 px-3 pt-2">
-            <Avatar src={data?.avatar} fallback={data?.fullName.slice(0, 1)} alt="profile avatar" isBig={false} />
-            <p className="font-[700] text-[17px] mt-2">{data?.fullName}</p>
+            <Avatar src={data?.avatar} fallback={data?.name.slice(0, 1)} alt="profile avatar" isBig={false} />
+            <p className="font-[700] text-[17px] mt-2">{data?.name}</p>
           </div>
           <div className="flex flex-col items-start">
             {/* <button

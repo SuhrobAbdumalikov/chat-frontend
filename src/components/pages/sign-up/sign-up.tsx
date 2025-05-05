@@ -6,7 +6,7 @@ import {useState} from 'react'
 
 export const SignUpPage = () => {
   const [signUpData, setSignUpData] = useState({
-    fullName: '',
+    name: '',
     username: '',
     email: '',
     password: '',
@@ -31,7 +31,7 @@ export const SignUpPage = () => {
               placeholder="Enter your full name"
               type="text"
               required
-              onChange={e => setSignUpData({...signUpData, fullName: e.target.value})}
+              onChange={e => setSignUpData({...signUpData, name: e.target.value})}
             />
             <AuthInput
               label="Username"
